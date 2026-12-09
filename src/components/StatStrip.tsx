@@ -28,7 +28,7 @@ export function StatStrip({ stats, className = "" }: StatStripProps) {
           <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
             {s.label}
           </dt>
-          <dd className="mt-2 text-3xl font-semibold tracking-tight text-white">
+          <dd className="mt-2 text-3xl font-semibold tabular-nums tracking-tight text-white">
             {s.value}
           </dd>
         </div>

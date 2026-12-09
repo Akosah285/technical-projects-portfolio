@@ -10,6 +10,7 @@ import {
   playbackReducer,
 } from "@/lib/runtime/algorithmVisualization/playback";
 import { useDocumentVisible } from "@/lib/runtime/useDocumentVisible";
+import { PlayPauseIcon, StepIcon } from "@/components/PlaybackIcons";
 
 const ARRAY_SIZE = 12;
 const VALUE_MIN = 5;
@@ -85,10 +86,10 @@ export function QuicksortPlayer({ compact = false }: { compact?: boolean }) {
   const barWidth = (SVG_WIDTH - BAR_GAP * (step.array.length + 1)) / step.array.length;
 
   return (
-    <section className="space-y-4 rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-4 sm:p-5">
+    <section className="space-y-4 rounded-3xl border border-foreground/10 bg-foreground/[0.02] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.18),0_12px_32px_-16px_rgba(0,0,0,0.45)] sm:rounded-[1.75rem] sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg font-semibold">{compact ? "Try Quicksort" : "Visualization"}</h2>
-        <span className="text-sm tabular-nums text-foreground/60">
+        <span className="min-w-[6.25rem] text-right text-sm tabular-nums text-foreground/60">
           step {state.index} / {stepCount}
         </span>
       </div>
@@ -97,7 +98,7 @@ export function QuicksortPlayer({ compact = false }: { compact?: boolean }) {
         viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
         role="img"
         aria-label={`Quicksort visualization, step ${state.index} of ${stepCount}: ${step.label}. Values: ${step.array.join(", ")}`}
-        className="w-full rounded-xl bg-background"
+        className="w-full rounded-lg bg-background"
       >
         {step.array.map((value, i) => {
           const x = BAR_GAP + i * (barWidth + BAR_GAP);
@@ -157,38 +158,43 @@ export function QuicksortPlayer({ compact = false }: { compact?: boolean }) {
         <button
           type="button"
           onClick={() => dispatch({ type: "reset" })}
-          className="rounded-md border border-foreground/15 px-3 py-1 text-sm hover:bg-foreground/5"
+          className="pressable rounded-md border border-foreground/15 px-3 py-1 text-sm hover:bg-foreground/5"
         >
           Reset
         </button>
         <button
           type="button"
           onClick={() => dispatch({ type: "step-backward" })}
+          aria-label="Step backward"
           disabled={state.index === 0}
-          className="rounded-md border border-foreground/15 px-3 py-1 text-sm hover:bg-foreground/5 disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-md border border-foreground/15 px-2.5 py-1 text-sm transition-colors duration-150 hover:bg-foreground/5 disabled:opacity-40"
         >
-          ◀ Step
+          <StepIcon direction="backward" />
+          Step
         </button>
         <button
           type="button"
           onClick={() => dispatch({ type: state.isPlaying ? "pause" : "play" })}
           disabled={state.index >= state.stepCount && !state.isPlaying}
-          className="rounded-md bg-foreground px-3 py-1 text-sm font-medium text-background hover:opacity-90 disabled:opacity-40"
+          className="pressable inline-flex min-w-22 items-center justify-center gap-2 rounded-md bg-foreground px-3 py-1 text-sm font-medium text-background hover:opacity-90 disabled:opacity-40"
         >
+          <PlayPauseIcon playing={state.isPlaying} />
           {state.isPlaying ? "Pause" : "Play"}
         </button>
         <button
           type="button"
           onClick={() => dispatch({ type: "step-forward" })}
+          aria-label="Step forward"
           disabled={state.index >= state.stepCount}
-          className="rounded-md border border-foreground/15 px-3 py-1 text-sm hover:bg-foreground/5 disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-md border border-foreground/15 px-2.5 py-1 text-sm transition-colors duration-150 hover:bg-foreground/5 disabled:opacity-40"
         >
-          Step ▶
+          Step
+          <StepIcon direction="forward" />
         </button>
         <button
           type="button"
           onClick={() => setSeed((s) => s + 1)}
-          className="rounded-md border border-foreground/15 px-3 py-1 text-sm hover:bg-foreground/5"
+          className="pressable rounded-md border border-foreground/15 px-3 py-1 text-sm hover:bg-foreground/5"
         >
           Reshuffle
         </button>

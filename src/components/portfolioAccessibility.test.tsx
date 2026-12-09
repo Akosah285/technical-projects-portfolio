@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SiteNav } from "./SiteNav";
 import { ProjectExplorer } from "./ProjectExplorer";
 import { ScrollReveal } from "./ScrollReveal";
+import { FaqAccordion } from "./FaqAccordion";
 import { GameOfLifePlayer } from "@/app/courses/[course]/[theme]/[slug]/GameOfLifePlayer";
 import { PongPlayer } from "@/app/courses/[course]/[theme]/[slug]/PongPlayer";
 import { SpeedControlPlayer } from "@/app/courses/[course]/[theme]/[slug]/SpeedControlPlayer";
@@ -29,7 +30,7 @@ function render(element: ReactNode) {
 
 function button(name: string) {
   const found = [...container.querySelectorAll("button")].find(
-    (element) => element.textContent?.trim() === name,
+    (element) => (element.getAttribute("aria-label") ?? element.textContent?.trim()) === name,
   );
   if (!found) throw new Error(`Missing button: ${name}`);
   return found;
@@ -187,12 +188,45 @@ describe("featured Quicksort playback", () => {
     render(<QuicksortPlayer />);
     act(() => button("Reshuffle").click());
     let remaining = 1000;
-    while (!button("Step ▶").disabled && remaining > 0) {
-      act(() => button("Step ▶").click());
+    while (!button("Step forward").disabled && remaining > 0) {
+      act(() => button("Step forward").click());
       remaining--;
     }
     expect(remaining).toBeGreaterThan(0);
     const progress = container.querySelector("section > div span")?.textContent?.match(/step (\d+) \/ (\d+)/);
     expect(progress?.[1]).toBe(progress?.[2]);
+  });
+});
+
+describe("FAQ transitions", () => {
+  it("connects each answer to its question and makes collapsed answers inert", () => {
+    render(
+      <FaqAccordion items={[
+        { q: "First question", a: <a href="/first/">First answer link</a> },
+        { q: "Second question", a: <a href="/second/">Second answer link</a> },
+      ]} />,
+    );
+    const [first, second] = container.querySelectorAll("button");
+    const firstAnswer = document.getElementById(first.getAttribute("aria-controls") ?? "");
+    const secondAnswer = document.getElementById(second.getAttribute("aria-controls") ?? "");
+    expect(firstAnswer).not.toBeNull();
+    expect(secondAnswer).not.toBeNull();
+    expect(secondAnswer?.getAttribute("aria-labelledby")).toBe(second.id);
+    expect(secondAnswer?.hasAttribute("inert")).toBe(true);
+
+    act(() => {
+      second.focus();
+      second.click();
+    });
+    expect(document.activeElement).toBe(second);
+    expect(first.getAttribute("aria-expanded")).toBe("false");
+    expect(firstAnswer?.hasAttribute("inert")).toBe(true);
+    expect(second.getAttribute("aria-expanded")).toBe("true");
+    expect(secondAnswer?.hasAttribute("inert")).toBe(false);
+    expect(secondAnswer?.getAttribute("aria-hidden")).toBe("false");
+
+    act(() => second.click());
+    expect(secondAnswer?.hasAttribute("inert")).toBe(true);
+    expect(second.getAttribute("aria-expanded")).toBe("false");
   });
 });

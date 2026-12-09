@@ -29,21 +29,21 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 pb-12 pt-8 sm:pb-16 sm:pt-16">
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
             <div>
-              <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Four years of coursework.
                 <br />
                 <span className="bg-gradient-to-r from-blue-300 via-violet-300 to-pink-300 bg-clip-text text-transparent">
                   Brought to life.
                 </span>
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+              <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-white/70 sm:text-lg">
                 Play with engineering and computer-science projects from my undergraduate
                 courses, then explore the original lab code.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="#courses"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500"
+                  className="pressable inline-flex min-h-11 items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500"
                 >
                   Browse courses
                   <span aria-hidden>→</span>
@@ -52,7 +52,7 @@ export default function Home() {
                   href="https://github.com/Akosah285/technical-projects-portfolio"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
+                  className="pressable inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white"
                 >
                   View source
                 </a>
@@ -94,7 +94,7 @@ export default function Home() {
             <br />
             <span className="text-white/60">told as interactive stories.</span>
           </EyebrowHeading>
-          <p className="mt-4 max-w-2xl text-lg text-white/60">
+          <p className="mt-4 max-w-2xl text-pretty text-lg text-white/60">
             Each course is grouped into themes; each theme holds one or more
             playable projects with the original source attached.
           </p>
@@ -170,7 +170,7 @@ export default function Home() {
           <EyebrowHeading eyebrow="What you'll find" align="center">
             Every project, three ways.
           </EyebrowHeading>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-white/60">
+          <p className="mx-auto mt-4 max-w-2xl text-pretty text-center text-lg text-white/60">
             A consistent format so you can dive straight into the part that
             interests you.
           </p>
@@ -183,10 +183,10 @@ export default function Home() {
                 <div className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-xl">
                   {card.icon}
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-white">
+                <h3 className="mt-4 text-balance text-lg font-semibold text-white">
                   {card.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/60">
+                <p className="mt-2 text-pretty text-sm leading-relaxed text-white/60">
                   {card.desc}
                 </p>
               </div>
@@ -213,16 +213,16 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <ScrollReveal>
           <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-blue-500/20 via-violet-500/15 to-pink-500/15 px-8 py-16 text-center backdrop-blur">
-            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl">
               Pick a project, hit Play.
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-base text-white/70 sm:text-lg">
+            <p className="mx-auto mt-3 max-w-xl text-pretty text-base text-white/70 sm:text-lg">
               {totalProjects} interactive demos waiting to be poked, prodded, and
               read in detail.
             </p>
             <Link
               href="#courses"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-lg transition hover:shadow-xl"
+              className="pressable mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-lg hover:shadow-xl"
             >
               Start exploring
               <span aria-hidden>→</span>
@@ -269,12 +269,12 @@ function CourseVisual({
           <li key={t.slug}>
             <Link
               href={`/courses/${t.course}/${t.slug}/`}
-              className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-sm transition hover:border-white/15 hover:bg-white/[0.05]"
+              className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-sm transition-[background-color,border-color] duration-150 ease-out hover:border-white/15 hover:bg-white/[0.05]"
             >
               <span className="text-white/85 group-hover:text-white">
                 {t.title}
               </span>
-              <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-white/60">
+              <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] tabular-nums text-white/60">
                 {t.count}
               </span>
             </Link>

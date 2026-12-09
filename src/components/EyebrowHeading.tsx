@@ -30,7 +30,7 @@ export function EyebrowHeading({
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-300/80">
         {eyebrow}
       </p>
-      <Heading className="text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+      <Heading className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
         {children}
       </Heading>
     </div>

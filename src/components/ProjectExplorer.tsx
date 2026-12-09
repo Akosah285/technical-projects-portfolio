@@ -108,10 +108,10 @@ export function ProjectExplorer({ courseSlug, themes, projects, tone }: Props) {
             <li key={`${p.theme}-${p.slug}`}>
               <Link
                 href={`/courses/${p.course}/${p.theme}/${p.slug}/`}
-                className="group block rounded-xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-white/25 hover:bg-white/[0.06]"
+                className="group block h-full rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-[background-color,border-color] duration-150 ease-out hover:border-white/25 hover:bg-white/[0.06]"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-sm font-semibold text-white group-hover:text-white">
+                  <h3 className="text-balance text-sm font-semibold text-white group-hover:text-white">
                     {p.title}
                   </h3>
                   <span
@@ -121,7 +121,7 @@ export function ProjectExplorer({ courseSlug, themes, projects, tone }: Props) {
                     {(themeTitleByslug[p.theme] ?? p.theme).split(" ")[0]}
                   </span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-white/55 line-clamp-2">
+                <p className="mt-2 text-pretty text-xs leading-relaxed text-white/55 line-clamp-2">
                   {truncate(p.summary, 140)}
                 </p>
               </Link>
@@ -160,7 +160,7 @@ function FilterChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`group flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm transition ${
+      className={`group flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors duration-150 ease-out ${
         active
           ? `${TONE_BG[tone]} border`
           : "border border-transparent text-white/60 hover:bg-white/5 hover:text-white"

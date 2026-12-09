@@ -33,10 +33,10 @@ export function FeatureRow({
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-300/80">
           {eyebrow}
         </p>
-        <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+        <h3 className="mt-3 text-balance text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
           {title}
         </h3>
-        <div className="mt-4 text-base leading-relaxed text-white/70 sm:text-lg">
+        <div className="mt-4 text-base leading-relaxed text-white/70 sm:text-lg [&_p]:text-pretty">
           {description}
         </div>
       </div>

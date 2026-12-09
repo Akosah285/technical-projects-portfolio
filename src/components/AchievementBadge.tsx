@@ -37,7 +37,7 @@ export function AchievementBadge({
     >
       {icon && <span aria-hidden>{icon}</span>}
       <span className="text-white/70">{label}</span>
-      <span className="font-semibold text-white">{value}</span>
+      <span className="font-semibold tabular-nums text-white">{value}</span>
     </span>
   );
 }
