@@ -47,18 +47,18 @@ export default function RootLayout({
               Built from undergraduate coursework at Dartmouth (2018–2021) and
               re-implemented in TypeScript as an interactive portfolio.
             </div>
-            <nav className="flex flex-wrap gap-x-4 gap-y-1">
-              <Link href="/" className="hover:text-white">
+            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-4 gap-y-1">
+              <Link href="/" className="inline-flex min-h-11 items-center hover:text-white">
                 Home
               </Link>
-              <Link href="/about/" className="hover:text-white">
+              <Link href="/about/" className="inline-flex min-h-11 items-center hover:text-white">
                 About
               </Link>
               <a
                 href="https://github.com/Akosah285/technical-projects-portfolio"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-white"
+                className="inline-flex min-h-11 items-center hover:text-white"
               >
                 Source
               </a>

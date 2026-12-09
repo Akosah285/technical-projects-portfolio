@@ -86,7 +86,7 @@ export function ButtonInterruptsPlayer() {
         {/* CONTROL PANEL */}
         <div className="rounded-xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-950 p-6">
           <div className="mb-4 flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-wider text-white/40">
+            <span className="text-xs font-mono uppercase tracking-wider text-muted">
               ZYBO-Z7 buttons & switches
             </span>
             <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-mono text-white/50">
@@ -96,7 +96,7 @@ export function ButtonInterruptsPlayer() {
 
           <div className="space-y-6">
             <div>
-              <p className="mb-3 text-[11px] uppercase tracking-wider text-white/40">
+              <p className="mb-3 text-[11px] uppercase tracking-wider text-muted">
                 LED bank (LD0–LD3)
               </p>
               <div className="flex justify-around">
@@ -107,7 +107,7 @@ export function ButtonInterruptsPlayer() {
             </div>
 
             <div>
-              <p className="mb-3 text-[11px] uppercase tracking-wider text-white/40">
+              <p className="mb-3 text-[11px] uppercase tracking-wider text-muted">
                 Push-buttons (one-hot raw bits)
               </p>
               <div className="flex justify-around">
@@ -127,7 +127,7 @@ export function ButtonInterruptsPlayer() {
             </div>
 
             <div>
-              <p className="mb-3 text-[11px] uppercase tracking-wider text-white/40">
+              <p className="mb-3 text-[11px] uppercase tracking-wider text-muted">
                 DIP switches (XOR edge detect)
               </p>
               <div className="flex justify-around">
@@ -150,7 +150,7 @@ export function ButtonInterruptsPlayer() {
 
         {/* ISR LOG */}
         <div className="rounded-xl border border-white/10 bg-black/60 p-4 font-mono text-sm text-emerald-200">
-          <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-2 text-xs uppercase tracking-wider text-white/40">
+          <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-2 text-xs uppercase tracking-wider text-muted">
             <span>ISR log</span>
             <span>prev_switches = 0x{state.prevSwitches.toString(16)}</span>
           </div>
@@ -160,10 +160,10 @@ export function ButtonInterruptsPlayer() {
             ) : (
               state.log.map((entry, i) => (
                 <div key={i}>
-                  <span className="text-white/40">[{entry.count.toString().padStart(3, " ")}]</span>{" "}
+                  <span className="text-muted">[{entry.count.toString().padStart(3, " ")}]</span>{" "}
                   <span className="text-blue-300">{entry.source.padEnd(7, " ")}</span>{" "}
                   <span className="text-emerald-300">→ idx={entry.index}</span>{" "}
-                  <span className="text-white/40">{`// led_toggle(${entry.index})`}</span>
+                  <span className="text-muted">{`// led_toggle(${entry.index})`}</span>
                 </div>
               ))
             )}

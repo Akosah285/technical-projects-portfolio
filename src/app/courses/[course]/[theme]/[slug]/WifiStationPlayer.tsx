@@ -100,7 +100,7 @@ export function WifiStationPlayer() {
               onChange={(e) => setPot(parseFloat(e.target.value))}
               className="w-full accent-pink-400"
             />
-            <div className="text-[10px] font-mono text-white/40">
+            <div className="text-[10px] font-mono text-muted">
               mode = <span className="text-pink-300">{state.mode}</span>
             </div>
           </div>
@@ -155,7 +155,7 @@ export function WifiStationPlayer() {
                 />
               ))}
             </div>
-            <div className="flex items-center justify-between text-[10px] font-mono text-white/40">
+            <div className="flex items-center justify-between text-[10px] font-mono text-muted">
               <span>local servo (driven by remote average)</span>
               <span className="text-white">
                 {state.duty.toFixed(2)}% · {angle.toFixed(0)}°

@@ -161,12 +161,12 @@ export function PositionControlPlayer() {
         <div className="space-y-3 text-sm">
           <Dial position={live.position} reference={live.reference} amplitude={amplitude} />
           <div className="rounded-lg bg-slate-950/60 p-3 ring-1 ring-slate-800">
-            <div className="text-xs text-slate-500">live · t = {live.t.toFixed(3)} s</div>
+            <div className="text-xs text-muted">live · t = {live.t.toFixed(3)} s</div>
             <div className="font-mono text-sky-300">θ = {live.position.toFixed(3)} rad</div>
-            <div className="font-mono text-xs text-slate-500">
+            <div className="font-mono text-xs text-muted">
               ref = {live.reference.toFixed(3)} · err = {live.error.toFixed(3)}
             </div>
-            <div className="font-mono text-xs text-slate-500">
+            <div className="font-mono text-xs text-muted">
               u = {live.controlVolts.toFixed(2)} V · PWM = {live.pwm}
             </div>
           </div>
@@ -177,31 +177,31 @@ export function PositionControlPlayer() {
         <label className="text-sm text-slate-300">
           amplitude (°)
           <input type="range" min={10} max={120} step={5} value={amplitudeDeg} onChange={(e) => setAmplitudeDeg(Number(e.target.value))} className="mt-1 w-full accent-pink-400" />
-          <div className="mt-1 font-mono text-xs text-slate-500">±{amplitudeDeg}°</div>
+          <div className="mt-1 font-mono text-xs text-muted">±{amplitudeDeg}°</div>
         </label>
         <label className="text-sm text-slate-300">
           half-period (s)
           <input type="range" min={0.2} max={1.0} step={0.05} value={halfPeriod} onChange={(e) => setHalfPeriod(Number(e.target.value))} className="mt-1 w-full accent-pink-400" />
-          <div className="mt-1 font-mono text-xs text-slate-500">{halfPeriod.toFixed(2)} s</div>
+          <div className="mt-1 font-mono text-xs text-muted">{halfPeriod.toFixed(2)} s</div>
         </label>
         <label className="text-sm text-slate-300">
           K (controller gain)
           <input type="range" min={1} max={20} step={0.1} value={K} onChange={(e) => setK(Number(e.target.value))} className="mt-1 w-full accent-sky-400" />
-          <div className="mt-1 font-mono text-xs text-slate-500">{K.toFixed(2)}</div>
+          <div className="mt-1 font-mono text-xs text-muted">{K.toFixed(2)}</div>
         </label>
         <label className="text-sm text-slate-300">
           a (zero · close to 1)
           <input type="range" min={0} max={0.99} step={0.005} value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full accent-sky-400" />
-          <div className="mt-1 font-mono text-xs text-slate-500">{a.toFixed(3)}</div>
+          <div className="mt-1 font-mono text-xs text-muted">{a.toFixed(3)}</div>
         </label>
         <label className="text-sm text-slate-300">
           b (pole)
           <input type="range" min={0} max={0.99} step={0.005} value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full accent-sky-400" />
-          <div className="mt-1 font-mono text-xs text-slate-500">{b.toFixed(3)}</div>
+          <div className="mt-1 font-mono text-xs text-muted">{b.toFixed(3)}</div>
         </label>
       </div>
 
-      <p className="mt-4 text-xs text-slate-500">
+      <p className="mt-4 text-xs text-muted">
         Plant K = {PLANT_DEFAULT.K} rad/s, τ = {PLANT_DEFAULT.tau} s · sample period {(DT * 1000).toFixed(0)} ms · PWM saturated at ±{PWM_MAX}.
         Reset gains to lab defaults: K = 7.143, a = 0.9231, b = 0.5094.
       </p>

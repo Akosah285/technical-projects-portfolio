@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -9,9 +9,7 @@ interface ScrollRevealProps {
 }
 
 /**
- * Fades + translates children in when they scroll into view. Uses
- * IntersectionObserver so it's near-zero cost. Once revealed, stays revealed.
- * Always renders a <div>; if you need a different tag, wrap or compose.
+ * Content stays visible before hydration and when animation is unavailable.
  */
 export function ScrollReveal({
   children,
@@ -19,21 +17,28 @@ export function ScrollReveal({
   className = "",
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  // If IntersectionObserver isn't available (very old browsers, SSR), reveal
-  // immediately so content isn't permanently invisible.
-  const [shown, setShown] = useState(
-    () => typeof IntersectionObserver === "undefined",
-  );
-
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === "undefined") return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!node || preference.matches || typeof IntersectionObserver === "undefined" || !node.animate) return;
+    let animation: Animation | undefined;
+    const stop = () => {
+      if (preference.matches) animation?.cancel();
+    };
+    preference.addEventListener("change", stop);
     const obs = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            setShown(true);
+            if (!preference.matches) {
+              animation = node.animate(
+                [
+                  { opacity: 0.7, transform: "translateY(8px)" },
+                  { opacity: 1, transform: "translateY(0)" },
+                ],
+                { duration: 400, delay, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+              );
+            }
             obs.disconnect();
             return;
           }
@@ -42,19 +47,15 @@ export function ScrollReveal({
       { threshold: 0.1, rootMargin: "0px 0px -10% 0px" },
     );
     obs.observe(node);
-    return () => obs.disconnect();
-  }, []);
+    return () => {
+      obs.disconnect();
+      animation?.cancel();
+      preference.removeEventListener("change", stop);
+    };
+  }, [delay]);
 
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={[
-        "transition-all duration-700 ease-out",
-        shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6",
-        className,
-      ].join(" ")}
-    >
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

@@ -56,7 +56,7 @@ export default async function CoursePage({ params }: PageParams) {
 
   return (
     <main className="mx-auto max-w-6xl px-6 pb-24 pt-12 text-white">
-      <nav className="text-xs text-white/40">
+      <nav aria-label="Breadcrumb" className="breadcrumbs flex flex-wrap items-center text-sm text-muted">
         <Link href="/" className="hover:text-white">
           Home
         </Link>
@@ -72,7 +72,7 @@ export default async function CoursePage({ params }: PageParams) {
             {glyph}
           </div>
           <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-muted">
               {c.subtitle}
             </p>
             <h1 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
@@ -88,7 +88,7 @@ export default async function CoursePage({ params }: PageParams) {
       <section className="mt-10">
         <Suspense
           fallback={
-            <div className="text-xs text-white/40">Loading projects…</div>
+            <div className="text-xs text-muted">Loading projects…</div>
           }
         >
           <ProjectExplorer
@@ -101,7 +101,7 @@ export default async function CoursePage({ params }: PageParams) {
       </section>
 
       <details className="mt-12 group">
-        <summary className="cursor-pointer text-xs uppercase tracking-[0.2em] text-white/40 hover:text-white/60">
+        <summary className="cursor-pointer text-xs uppercase tracking-[0.2em] text-muted hover:text-white/60">
           About this course
         </summary>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">

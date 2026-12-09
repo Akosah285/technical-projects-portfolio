@@ -92,7 +92,7 @@ function describeOp(op: Op): string {
 function ListDiagram({ items, headEqualsTail }: { items: string[]; headEqualsTail: boolean }) {
   if (items.length === 0) {
     return (
-      <div className="flex h-20 items-center justify-center rounded-lg border border-dashed border-slate-700 bg-slate-900/30 text-sm text-slate-500">
+      <div className="flex h-20 items-center justify-center rounded-lg border border-dashed border-slate-700 bg-slate-900/30 text-sm text-muted">
         head → null,&nbsp; tail → null
       </div>
     );
@@ -101,7 +101,7 @@ function ListDiagram({ items, headEqualsTail }: { items: string[]; headEqualsTai
     <div className="flex flex-wrap items-start gap-2">
       <div className="flex flex-col items-center text-xs text-sky-400">
         <span className="rounded bg-sky-500/20 px-2 py-0.5">head</span>
-        <span className="text-slate-500">↓</span>
+        <span className="text-muted">↓</span>
       </div>
       {items.map((v, i) => {
         const isTail = i === items.length - 1;
@@ -113,18 +113,18 @@ function ListDiagram({ items, headEqualsTail }: { items: string[]; headEqualsTai
               }`}
             >
               <span className="text-slate-100">{v}</span>
-              <span className="text-[10px] text-slate-500">{i}</span>
+              <span className="text-[10px] text-muted">{i}</span>
             </div>
             {i < items.length - 1 ? (
-              <span className="text-slate-500">→</span>
+              <span className="text-muted">→</span>
             ) : (
-              <span className="text-slate-500">→ null</span>
+              <span className="text-muted">→ null</span>
             )}
           </div>
         );
       })}
       <div className="ml-2 flex flex-col items-center text-xs text-emerald-400">
-        <span className="text-slate-500">↑</span>
+        <span className="text-muted">↑</span>
         <span className="rounded bg-emerald-500/20 px-2 py-0.5">tail</span>
       </div>
       {headEqualsTail && (
@@ -220,11 +220,11 @@ export function LinkedListPlayer() {
 
             <div className="mt-4 space-y-3">
               <div>
-                <p className="text-xs uppercase tracking-wide text-slate-500">Before</p>
+                <p className="text-xs uppercase tracking-wide text-muted">Before</p>
                 <ListDiagram items={currentStep.before} headEqualsTail={false} />
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wide text-slate-500">After</p>
+                <p className="text-xs uppercase tracking-wide text-muted">After</p>
                 <ListDiagram
                   items={currentStep.after}
                   headEqualsTail={currentStep.headEqualsTail}
@@ -245,9 +245,9 @@ export function LinkedListPlayer() {
         <ol className="mt-3 space-y-2 text-xs font-mono text-slate-300">
           {steps.map((s, i) => (
             <li key={i} className="flex flex-wrap items-center gap-2">
-              <span className="text-slate-500">{i + 1}.</span>
+              <span className="text-muted">{i + 1}.</span>
               <span className="text-sky-300">{describeOp(s.op)}</span>
-              <span className="text-slate-500">→</span>
+              <span className="text-muted">→</span>
               <span>[{s.after.join(", ")}]</span>
             </li>
           ))}

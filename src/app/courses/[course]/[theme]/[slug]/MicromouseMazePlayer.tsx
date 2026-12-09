@@ -116,21 +116,21 @@ export function MicromouseMazePlayer() {
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2 text-[12px] text-white/70">
               <div>
-                <div className="text-white/40">Steps</div>
+                <div className="text-muted">Steps</div>
                 <div className="font-mono text-white">{stepCount}</div>
               </div>
               <div>
-                <div className="text-white/40">Position</div>
+                <div className="text-muted">Position</div>
                 <div className="font-mono text-blue-300">
                   ({robot.position.x}, {robot.position.y})
                 </div>
               </div>
               <div>
-                <div className="text-white/40">Heading</div>
+                <div className="text-muted">Heading</div>
                 <div className="font-mono text-amber-300">{robot.heading}</div>
               </div>
               <div>
-                <div className="text-white/40">Goal</div>
+                <div className="text-muted">Goal</div>
                 <div className="font-mono text-pink-300">
                   ({maze.goal.x}, {maze.goal.y})
                 </div>
@@ -149,14 +149,14 @@ export function MicromouseMazePlayer() {
             </div>
             <ul className="mt-2 space-y-1 text-[12px]">
               {history.length === 0 && (
-                <li className="text-white/40">— no moves yet —</li>
+                <li className="text-muted">— no moves yet —</li>
               )}
               {history.map((h, i) => (
                 <li
                   key={`${h.step}-${i}`}
                   className="flex items-center justify-between font-mono text-white/70"
                 >
-                  <span className="text-white/40">#{h.step + 1}</span>
+                  <span className="text-muted">#{h.step + 1}</span>
                   <span>
                     {ACTION_GLYPH[h.action]} {h.action.toLowerCase()}
                   </span>

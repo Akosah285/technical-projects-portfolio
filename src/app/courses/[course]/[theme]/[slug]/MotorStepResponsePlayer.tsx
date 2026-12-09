@@ -126,45 +126,45 @@ export function MotorStepResponsePlayer() {
 
         <div className="space-y-3 text-sm">
           <div className="rounded-lg bg-slate-950/60 p-3 ring-1 ring-slate-800">
-            <div className="flex justify-between text-xs text-slate-500">
+            <div className="flex justify-between text-xs text-muted">
               <span>live (animated)</span>
               <span>t = {live.t.toFixed(3)} s</span>
             </div>
             <div className="mt-1 font-mono text-emerald-300">
               v = {live.velocity.toFixed(2)} rad/s
             </div>
-            <div className="font-mono text-xs text-slate-500">
+            <div className="font-mono text-xs text-muted">
               ≈ {(live.velocity * (60 / (2 * Math.PI))).toFixed(0)} RPM
             </div>
           </div>
 
           <div className="rounded-lg bg-slate-950/60 p-3 ring-1 ring-slate-800">
-            <div className="text-xs text-slate-500">applied input</div>
+            <div className="text-xs text-muted">applied input</div>
             <div className="mt-1 font-mono text-slate-200">
               PWM = {pwm} / {PWM_MAX}
             </div>
-            <div className="font-mono text-xs text-slate-500">
+            <div className="font-mono text-xs text-muted">
               V<sub>motor</sub> = {pwmToVolts(pwm).toFixed(2)} V (max ±{VMAX} V)
             </div>
           </div>
 
           <div className="rounded-lg bg-slate-950/60 p-3 ring-1 ring-slate-800">
-            <div className="text-xs text-slate-500">steady-state</div>
+            <div className="text-xs text-muted">steady-state</div>
             <div className="mt-1 font-mono text-pink-300">
               v<sub>ss</sub> = {ssTheoretical.toFixed(2)} rad/s
             </div>
-            <div className="font-mono text-xs text-slate-500">
+            <div className="font-mono text-xs text-muted">
               estimate from trace = {ssEst.toFixed(2)}
             </div>
           </div>
 
           <div className="rounded-lg bg-slate-950/60 p-3 ring-1 ring-slate-800">
-            <div className="text-xs text-slate-500">time constant</div>
+            <div className="text-xs text-muted">time constant</div>
             <div className="mt-1 font-mono text-blue-300">τ = {tau.toFixed(3)} s</div>
-            <div className="font-mono text-xs text-slate-500">
+            <div className="font-mono text-xs text-muted">
               estimate from trace = {tauEst.toFixed(3)} s
             </div>
-            <div className="font-mono text-xs text-slate-500">
+            <div className="font-mono text-xs text-muted">
               5τ settling ≈ {(5 * tau * 1000).toFixed(0)} ms
             </div>
           </div>
@@ -183,7 +183,7 @@ export function MotorStepResponsePlayer() {
             onChange={(e) => setPwm(Number(e.target.value))}
             className="mt-1 w-full accent-emerald-400"
           />
-          <div className="mt-1 font-mono text-xs text-slate-500">{pwm} / {PWM_MAX}</div>
+          <div className="mt-1 font-mono text-xs text-muted">{pwm} / {PWM_MAX}</div>
         </label>
 
         <label className="text-sm text-slate-300">
@@ -197,7 +197,7 @@ export function MotorStepResponsePlayer() {
             onChange={(e) => setK(Number(e.target.value))}
             className="mt-1 w-full accent-pink-400"
           />
-          <div className="mt-1 font-mono text-xs text-slate-500">K = {K} rad/s</div>
+          <div className="mt-1 font-mono text-xs text-muted">K = {K} rad/s</div>
         </label>
 
         <label className="text-sm text-slate-300">
@@ -211,11 +211,11 @@ export function MotorStepResponsePlayer() {
             onChange={(e) => setTau(Number(e.target.value))}
             className="mt-1 w-full accent-blue-400"
           />
-          <div className="mt-1 font-mono text-xs text-slate-500">τ = {tau.toFixed(3)} s</div>
+          <div className="mt-1 font-mono text-xs text-muted">τ = {tau.toFixed(3)} s</div>
         </label>
       </div>
 
-      <p className="mt-4 text-xs text-slate-500">
+      <p className="mt-4 text-xs text-muted">
         Lab firmware (Lab1_part2_timed_loop.ino, BigCompilationExample.ino): writes
         <code className="mx-1 rounded bg-slate-800 px-1 py-0.5">md.setM1Speed(pwm)</code>
         then samples the LS7366 quadrature encoder (1440 counts/rev) every STREAMPERIOD = 5 ms,

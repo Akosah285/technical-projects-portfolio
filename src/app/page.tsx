@@ -10,6 +10,7 @@ import { AchievementBadge } from "@/components/AchievementBadge";
 import { StatStrip } from "@/components/StatStrip";
 import { FeatureRow } from "@/components/FeatureRow";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { QuicksortPlayer } from "./courses/[course]/[theme]/[slug]/QuicksortPlayer";
 import {
   COURSE_GLYPH,
   COURSE_TONE,
@@ -25,54 +26,54 @@ export default function Home() {
     <main className="text-white">
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-6xl px-6 pb-24 pt-16 sm:pt-24">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-            <ScrollReveal>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.25em] text-blue-300/80 backdrop-blur">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-400" />
-                Now: {courses.length} courses · {totalProjects} projects
-              </p>
-              <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <div className="mx-auto max-w-6xl px-6 pb-12 pt-8 sm:pb-16 sm:pt-16">
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+            <div>
+              <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Four years of coursework.
                 <br />
                 <span className="bg-gradient-to-r from-blue-300 via-violet-300 to-pink-300 bg-clip-text text-transparent">
                   Brought to life.
                 </span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">
-                Every project from my undergraduate engineering and computer-science
-                courses, re-implemented in the browser. Drag the sliders, run the
-                simulators, watch the algorithms — then read the original lab code
-                that inspired each one.
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+                Play with engineering and computer-science projects from my undergraduate
+                courses, then explore the original lab code.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="#courses"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:shadow-blue-500/50"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500"
                 >
-                  Browse the courses
+                  Browse courses
                   <span aria-hidden>→</span>
                 </Link>
                 <a
                   href="https://github.com/Akosah285/technical-projects-portfolio"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
                 >
-                  View source on GitHub
+                  View source
                 </a>
               </div>
-            </ScrollReveal>
+            </div>
 
-            <ScrollReveal delay={150}>
-              <HeroVisual />
-            </ScrollReveal>
+            <div className="min-w-0">
+              <QuicksortPlayer compact />
+              <Link
+                href="/courses/intro-to-programming/recursion-and-algorithms/quicksort/"
+                className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-blue-300 hover:text-blue-200"
+              >
+                Explore the full project and original source <span aria-hidden className="ml-1">→</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* STAT STRIP */}
-      <section className="mx-auto max-w-6xl px-6 pb-20">
+      <section className="mx-auto max-w-6xl px-6 pb-8">
         <ScrollReveal>
           <StatStrip
             stats={[
@@ -86,10 +87,10 @@ export default function Home() {
       </section>
 
       {/* COURSE SHOWCASE */}
-      <section id="courses" className="mx-auto max-w-6xl px-6 py-20">
+      <section id="courses" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-12 sm:py-16">
         <ScrollReveal>
           <EyebrowHeading eyebrow="The Catalogue">
-            Six courses,
+            {courses.length} courses,
             <br />
             <span className="text-white/60">told as interactive stories.</span>
           </EyebrowHeading>
@@ -137,7 +138,7 @@ export default function Home() {
                       </div>
                       <Link
                         href={`/courses/${course.slug}/`}
-                        className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-300 hover:text-blue-200"
+                        className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-blue-300 hover:text-blue-200"
                       >
                         Open the course
                         <span aria-hidden>→</span>
@@ -216,7 +217,7 @@ export default function Home() {
               Pick a project, hit Play.
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-base text-white/70 sm:text-lg">
-              Forty-nine interactive demos waiting to be poked, prodded, and
+              {totalProjects} interactive demos waiting to be poked, prodded, and
               read in detail.
             </p>
             <Link
@@ -234,55 +235,6 @@ export default function Home() {
 }
 
 /* ----------------------------- visuals -------------------------------- */
-
-function HeroVisual() {
-  return (
-    <div className="relative aspect-square w-full max-w-md mx-auto">
-      <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-500/20 via-violet-500/10 to-transparent blur-3xl" />
-      <svg viewBox="0 0 320 320" className="relative h-full w-full">
-        <defs>
-          <radialGradient id="core" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#1e3a8a" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="ring" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stopColor="#60a5fa" />
-            <stop offset="100%" stopColor="#c084fc" />
-          </linearGradient>
-        </defs>
-        {/* Soft core */}
-        <circle cx="160" cy="160" r="80" fill="url(#core)" />
-        {/* Orbits */}
-        <g className="origin-center animate-orbit">
-          <circle cx="160" cy="160" r="70" stroke="rgba(255,255,255,0.12)" fill="none" strokeWidth="1" />
-          <circle cx="160" cy="160" r="100" stroke="rgba(255,255,255,0.08)" fill="none" strokeWidth="1" />
-          <circle cx="160" cy="160" r="130" stroke="rgba(255,255,255,0.05)" fill="none" strokeWidth="1" />
-          <circle cx="230" cy="160" r="6" fill="#60a5fa" />
-          <circle cx="160" cy="60" r="5" fill="#c084fc" />
-          <circle cx="80" cy="200" r="4" fill="#f472b6" />
-          <circle cx="220" cy="220" r="4" fill="#34d399" />
-        </g>
-        {/* Static labels */}
-        <g fontFamily="var(--font-geist-mono)" fontSize="9" fill="rgba(255,255,255,0.5)" textAnchor="middle">
-          <text x="160" y="20">algorithms</text>
-          <text x="20" y="170">circuits</text>
-          <text x="300" y="170">control</text>
-          <text x="160" y="310">data</text>
-        </g>
-      </svg>
-
-      <div className="absolute -left-2 top-6 sm:-left-6">
-        <AchievementBadge tone="emerald" label="Tests" value="600+" />
-      </div>
-      <div className="absolute -right-2 top-1/2 sm:-right-6">
-        <AchievementBadge tone="pink" label="Projects" value="49" />
-      </div>
-      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2">
-        <AchievementBadge tone="amber" label="Courses" value="6" />
-      </div>
-    </div>
-  );
-}
 
 function CourseVisual({
   glyph,
@@ -317,7 +269,7 @@ function CourseVisual({
           <li key={t.slug}>
             <Link
               href={`/courses/${t.course}/${t.slug}/`}
-              className="group flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-sm transition hover:border-white/15 hover:bg-white/[0.05]"
+              className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-sm transition hover:border-white/15 hover:bg-white/[0.05]"
             >
               <span className="text-white/85 group-hover:text-white">
                 {t.title}

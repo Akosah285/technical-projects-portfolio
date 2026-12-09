@@ -59,7 +59,7 @@ export function AdcSensorsPlayer() {
               onChange={(e) => setState((s) => setPot(s, parseFloat(e.target.value)))}
               className="w-full accent-pink-400"
             />
-            <div className="grid grid-cols-3 gap-2 text-[10px] font-mono text-white/40">
+            <div className="grid grid-cols-3 gap-2 text-[10px] font-mono text-muted">
               <div className="rounded bg-white/5 p-2">
                 <div className="text-white/50">temp</div>
                 <div className="text-white">{TEMP_C.toFixed(2)} °C</div>

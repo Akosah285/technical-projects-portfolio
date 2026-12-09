@@ -1,15 +1,20 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { EyebrowHeading } from "@/components/EyebrowHeading";
+import { listAllCourses } from "@/lib/registry/courseRegistry";
+import { listAllProjectPaths } from "@/lib/registry/projectRegistry";
 
 export const metadata = {
   title: "About — Technical Projects Portfolio",
 };
 
 export default function AboutPage() {
+  const courses = listAllCourses();
+  const totalThemes = courses.reduce((count, course) => count + course.themes.length, 0);
+  const totalProjects = listAllProjectPaths().length;
   return (
     <main className="mx-auto max-w-3xl px-6 pb-24 pt-12 text-white">
-      <nav className="text-xs text-white/50">
+      <nav aria-label="Breadcrumb" className="breadcrumbs flex flex-wrap items-center text-sm text-muted">
         <Link href="/" className="hover:text-white">
           Home
         </Link>
@@ -19,7 +24,7 @@ export default function AboutPage() {
 
       <ScrollReveal>
         <header className="mt-8">
-          <EyebrowHeading eyebrow="About">
+          <EyebrowHeading eyebrow="About" as="h1">
             Akwasi Akosah,
             <br />
             <span className="text-white/60">in his own words.</span>
@@ -32,8 +37,8 @@ export default function AboutPage() {
           <p>
             This site is a re-rendering of selected undergraduate coursework
             from Dartmouth (2018&ndash;2021) as live, in-browser demonstrations
-            you can actually play with — across six courses, twenty-eight
-            themes, and forty-nine projects.
+            you can actually play with — across {courses.length} courses, {totalThemes}
+            {" "}themes, and {totalProjects} projects.
           </p>
           <p>
             The original submissions were Python, C, C++, Arduino, and VHDL

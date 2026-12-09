@@ -182,7 +182,7 @@ export function UartLedReplPlayer() {
         {/* BOARD */}
         <div className="rounded-xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-950 p-6">
           <div className="mb-4 flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-wider text-white/40">
+            <span className="text-xs font-mono uppercase tracking-wider text-muted">
               ZYBO-Z7 board
             </span>
             <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-mono text-white/50">
@@ -200,7 +200,7 @@ export function UartLedReplPlayer() {
               <RgbLed color={state.rgbColor} />
             </div>
           </div>
-          <p className="mt-6 text-center text-[11px] text-white/40">
+          <p className="mt-6 text-center text-[11px] text-muted">
             LD0–LD3 driven via AXI-GPIO_0 · LD4 via PS-GPIO MIO bank · RGB via
             AXI-GPIO_1
           </p>

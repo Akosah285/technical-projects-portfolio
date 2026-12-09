@@ -12,7 +12,7 @@ export type PlaybackAction =
   | { type: "step-backward" }
   | { type: "seek"; index: number }
   | { type: "set-speed"; speed: number }
-  | { type: "reset" };
+  | { type: "reset"; stepCount?: number };
 
 export function playbackInit(stepCount: number): PlaybackState {
   return { index: 0, isPlaying: false, speed: 1, stepCount };
@@ -40,6 +40,6 @@ export function playbackReducer(
     case "set-speed":
       return { ...state, speed: action.speed };
     case "reset":
-      return playbackInit(state.stepCount);
+      return playbackInit(action.stepCount ?? state.stepCount);
   }
 }

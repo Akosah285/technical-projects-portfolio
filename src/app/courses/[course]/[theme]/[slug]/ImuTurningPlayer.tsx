@@ -140,19 +140,19 @@ export function ImuTurningPlayer() {
           </svg>
           <div className="mt-4 grid grid-cols-2 gap-2 text-[11px] text-white/70">
             <div>
-              <div className="text-white/40">Target</div>
+              <div className="text-muted">Target</div>
               <div className="font-mono text-pink-300">{target.toFixed(0)}°</div>
             </div>
             <div>
-              <div className="text-white/40">Live</div>
+              <div className="text-muted">Live</div>
               <div className="font-mono text-blue-300">{liveSample.relHeadingDeg.toFixed(1)}°</div>
             </div>
             <div>
-              <div className="text-white/40">Error</div>
+              <div className="text-muted">Error</div>
               <div className="font-mono">{(liveSample.errorRad * RAD_TO_DEG).toFixed(1)}°</div>
             </div>
             <div>
-              <div className="text-white/40">PWM</div>
+              <div className="text-muted">PWM</div>
               <div className="font-mono">{liveSample.pwm.toFixed(0)}</div>
             </div>
           </div>

@@ -9,6 +9,7 @@ import {
   playbackInit,
   playbackReducer,
 } from "@/lib/runtime/algorithmVisualization/playback";
+import { useDocumentVisible } from "@/lib/runtime/useDocumentVisible";
 
 const ARRAY_SIZE = 12;
 const VALUE_MIN = 5;
@@ -31,7 +32,8 @@ function inSortedRange(idx: number, ranges: Array<[number, number]>): boolean {
   return ranges.some(([a, b]) => idx >= a && idx <= b);
 }
 
-export function QuicksortPlayer() {
+export function QuicksortPlayer({ compact = false }: { compact?: boolean }) {
+  const documentVisible = useDocumentVisible();
   const [seed, setSeed] = useState(1);
   const input = useMemo(() => randomArray(ARRAY_SIZE, VALUE_MIN, VALUE_MAX, seed), [seed]);
   const trace = useMemo<QuicksortStep[]>(() => quicksortTrace(input), [input]);
@@ -41,14 +43,14 @@ export function QuicksortPlayer() {
 
   // Reset playback whenever the trace changes (new shuffle)
   useEffect(() => {
-    dispatch({ type: "reset" });
-  }, [trace]);
+    dispatch({ type: "reset", stepCount });
+  }, [trace, stepCount]);
 
   const rafRef = useRef<number | null>(null);
   const lastTickRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!state.isPlaying) {
+    if (!state.isPlaying || !documentVisible) {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
       lastTickRef.current = null;
@@ -76,16 +78,16 @@ export function QuicksortPlayer() {
       rafRef.current = null;
       lastTickRef.current = null;
     };
-  }, [state.isPlaying, state.speed, state.index, state.stepCount]);
+  }, [state.isPlaying, state.speed, state.index, state.stepCount, documentVisible]);
 
   const step = trace[Math.min(state.index, trace.length - 1)];
   const maxValue = Math.max(...input, 1);
   const barWidth = (SVG_WIDTH - BAR_GAP * (step.array.length + 1)) / step.array.length;
 
   return (
-    <section className="space-y-4 rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-5">
-      <div className="flex items-baseline justify-between">
-        <h2 className="text-lg font-semibold">Visualization</h2>
+    <section className="space-y-4 rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-4 sm:p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-lg font-semibold">{compact ? "Try Quicksort" : "Visualization"}</h2>
         <span className="text-sm tabular-nums text-foreground/60">
           step {state.index} / {stepCount}
         </span>
@@ -94,7 +96,7 @@ export function QuicksortPlayer() {
       <svg
         viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
         role="img"
-        aria-label={`Quicksort visualization, step ${state.index} of ${stepCount}: ${step.label}`}
+        aria-label={`Quicksort visualization, step ${state.index} of ${stepCount}: ${step.label}. Values: ${step.array.join(", ")}`}
         className="w-full rounded-xl bg-background"
       >
         {step.array.map((value, i) => {
@@ -139,24 +141,19 @@ export function QuicksortPlayer() {
                 fill={fill}
                 fillOpacity={opacity}
               />
-              <text
-                x={x + barWidth / 2}
-                y={SVG_HEIGHT - 12}
-                textAnchor="middle"
-                fontSize="11"
-                fill="currentColor"
-                fillOpacity="0.7"
-              >
-                {value}
-              </text>
             </g>
           );
         })}
       </svg>
 
-      <div className="text-sm text-foreground/80">{step.label}</div>
+      {!compact && (
+        <p className="text-sm tabular-nums text-foreground/80">
+          Values: {step.array.join(", ")}
+        </p>
+      )}
+      <div role="status" aria-live={state.isPlaying ? "off" : "polite"} className="text-sm text-foreground/80">{step.label}</div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="demo-controls flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => dispatch({ type: "reset" })}
@@ -212,7 +209,7 @@ export function QuicksortPlayer() {
         </label>
       </div>
 
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-foreground/60 sm:grid-cols-4">
+      <ul className={`grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-foreground/70 ${compact ? "" : "sm:grid-cols-4"}`}>
         <li><span className="inline-block size-3 rounded bg-[#f87171] align-middle" /> pivot</li>
         <li><span className="inline-block size-3 rounded bg-[#facc15] align-middle" /> scan pointer (j)</li>
         <li><span className="inline-block size-3 rounded bg-[#34d399] align-middle" /> low-side (≤ pivot)</li>

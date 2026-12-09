@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: PageParams) {
 
   return (
     <main className="mx-auto max-w-5xl px-6 pb-24 pt-12 text-white">
-      <nav className="text-xs text-white/50">
+      <nav aria-label="Breadcrumb" className="breadcrumbs flex flex-wrap items-center text-sm text-muted">
         <Link href="/" className="hover:text-white">
           Home
         </Link>
@@ -103,7 +103,7 @@ export default async function ProjectPage({ params }: PageParams) {
         <div className="flex flex-wrap gap-3 pt-2">
           <a
             href={publicPath(project.originalSourcePath)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
           >
             View original {project.sourceLanguage ?? "Python"} source
             <span aria-hidden>↗</span>
@@ -111,7 +111,7 @@ export default async function ProjectPage({ params }: PageParams) {
         </div>
       </header>
 
-      <div className="mt-10 space-y-8">
+      <div className="demo-controls mt-10 space-y-8">
         {project.slug === "towers-of-hanoi" && <HanoiPlayer />}
       {project.slug === "pong" && <PongPlayer />}
       {project.slug === "quicksort" && <QuicksortPlayer />}

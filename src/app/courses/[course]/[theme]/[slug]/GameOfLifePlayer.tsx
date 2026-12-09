@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import {
   emptyGrid,
   nextGeneration,
@@ -26,6 +26,9 @@ export function GameOfLifePlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [speedIndex, setSpeedIndex] = useState(1);
   const isPaintingRef = useRef<null | boolean>(null);
+  const gridRef = useRef<SVGSVGElement>(null);
+  const instructionsId = useId();
+  const [activeCell, setActiveCell] = useState<[number, number]>([0, 0]);
 
   const speed = SPEEDS[speedIndex];
 
@@ -106,9 +109,39 @@ export function GameOfLifePlayer() {
     advance();
   }
 
+  function handleCellKeyDown(event: KeyboardEvent<SVGRectElement>, row: number, col: number) {
+    let nextRow = row;
+    let nextCol = col;
+    switch (event.key) {
+      case "ArrowUp": nextRow = Math.max(0, row - 1); break;
+      case "ArrowDown": nextRow = Math.min(ROWS - 1, row + 1); break;
+      case "ArrowLeft": nextCol = Math.max(0, col - 1); break;
+      case "ArrowRight": nextCol = Math.min(COLS - 1, col + 1); break;
+      case "Home":
+        nextCol = 0;
+        if (event.ctrlKey) nextRow = 0;
+        break;
+      case "End":
+        nextCol = COLS - 1;
+        if (event.ctrlKey) nextRow = ROWS - 1;
+        break;
+      case " ":
+      case "Enter":
+        event.preventDefault();
+        toggleCell(row, col);
+        return;
+      default: return;
+    }
+    event.preventDefault();
+    setActiveCell([nextRow, nextCol]);
+    gridRef.current?.querySelector<SVGRectElement>(
+      `[data-row="${nextRow}"][data-col="${nextCol}"]`,
+    )?.focus();
+  }
+
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
+      <div className="demo-controls flex flex-wrap items-center gap-2 text-sm">
         <button
           type="button"
           onClick={() => setIsPlaying((p) => !p)}
@@ -149,7 +182,7 @@ export function GameOfLifePlayer() {
         </span>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 text-xs">
+      <div className="demo-controls flex flex-wrap items-center gap-2 text-sm">
         <span className="text-foreground/60">Seed pattern:</span>
         {(Object.keys(PATTERNS) as Array<keyof typeof PATTERNS>).map((name) => (
           <button
@@ -169,18 +202,32 @@ export function GameOfLifePlayer() {
         onPointerLeave={endPainting}
       >
         <svg
+          ref={gridRef}
           viewBox={`0 0 ${COLS * CELL_SIZE} ${ROWS * CELL_SIZE}`}
           width={COLS * CELL_SIZE}
           height={ROWS * CELL_SIZE}
           className="block touch-none select-none"
           style={{ maxWidth: "100%", height: "auto" }}
           role="grid"
-          aria-label="Game of Life cell grid — click or drag to toggle cells"
+          aria-label="Game of Life cell grid"
+          aria-describedby={instructionsId}
+          aria-rowcount={ROWS}
+          aria-colcount={COLS}
         >
-          {grid.map((row, r) =>
-            row.map((alive, c) => (
+          {grid.map((row, r) => (
+            <g key={r} role="row" aria-rowindex={r + 1}>
+            {row.map((alive, c) => (
               <rect
                 key={`${r}-${c}`}
+                data-row={r}
+                data-col={c}
+                role="gridcell"
+                aria-label={`Row ${r + 1}, column ${c + 1}`}
+                aria-colindex={c + 1}
+                aria-selected={alive}
+                tabIndex={activeCell[0] === r && activeCell[1] === c ? 0 : -1}
+                onFocus={() => setActiveCell([r, c])}
+                onKeyDown={(e) => handleCellKeyDown(e, r, c)}
                 x={c * CELL_SIZE}
                 y={r * CELL_SIZE}
                 width={CELL_SIZE}
@@ -188,22 +235,31 @@ export function GameOfLifePlayer() {
                 fill={alive ? "#2563eb" : "#fef9c3"}
                 stroke="#0a0a0a"
                 strokeWidth={0.5}
+                vectorEffect="non-scaling-stroke"
+                className="focus:stroke-black focus:stroke-[3]"
                 onPointerDown={(e) => {
                   e.preventDefault();
+                  e.currentTarget.focus();
                   handleCellPointerDown(r, c);
                 }}
                 onPointerEnter={() => handleCellPointerEnter(r, c)}
                 style={{ cursor: "pointer" }}
               />
-            )),
-          )}
+            ))}
+            </g>
+          ))}
         </svg>
       </div>
 
+      <p id={instructionsId} className="text-sm text-foreground/70">
+        Use arrow keys to move between cells and Space or Enter to toggle a cell.
+        Home and End move to the first and last cell in a row. You can also click
+        or drag to paint.
+      </p>
       <p className="text-xs text-foreground/60">
         Standard Conway B3/S23 rules with toroidal wraparound (left edge wraps to right,
         top wraps to bottom) — exactly the topology the original <code>colony.py</code> used
-        via <code>%</code> on row/column indices. Click a cell to toggle, or drag to paint.
+        via <code>%</code> on row/column indices.
       </p>
     </section>
   );

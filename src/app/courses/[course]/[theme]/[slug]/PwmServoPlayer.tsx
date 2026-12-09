@@ -96,7 +96,7 @@ export function PwmServoPlayer() {
                 style={{ width: `${Math.min(100, Math.max(0, dutyPct))}%` }}
               />
             </div>
-            <div className="flex items-center justify-between text-[10px] font-mono text-white/40">
+            <div className="flex items-center justify-between text-[10px] font-mono text-muted">
               <span>5.25%</span>
               <span>10.25%</span>
             </div>
@@ -135,7 +135,7 @@ export function PwmServoPlayer() {
                   boxShadow: state.heartbeatLed ? "0 0 10px #34d399" : "none",
                 }}
               />
-              <span className="text-white/40">tick #{state.heartbeatCount}</span>
+              <span className="text-muted">tick #{state.heartbeatCount}</span>
             </div>
           </div>
         </div>

@@ -74,7 +74,7 @@ export function ProjectExplorer({ courseSlug, themes, projects, tone }: Props) {
   return (
     <div className="grid gap-8 lg:grid-cols-[200px_1fr]">
       <aside className="lg:sticky lg:top-20 lg:self-start">
-        <div className="text-[10px] uppercase tracking-[0.2em] text-white/40 mb-3 px-2">
+        <div className="text-[10px] uppercase tracking-[0.2em] text-muted mb-3 px-2">
           Filter by theme
         </div>
         <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
@@ -102,6 +102,7 @@ export function ProjectExplorer({ courseSlug, themes, projects, tone }: Props) {
       </aside>
 
       <div>
+        <h2 className="sr-only">Projects</h2>
         <ul className="grid gap-3 sm:grid-cols-2">
           {filtered.map((p) => (
             <li key={`${p.theme}-${p.slug}`}>
@@ -129,7 +130,7 @@ export function ProjectExplorer({ courseSlug, themes, projects, tone }: Props) {
         </ul>
 
         {filtered.length === 0 && (
-          <div className="rounded-xl border border-dashed border-white/10 p-8 text-center text-sm text-white/40">
+          <div className="rounded-xl border border-dashed border-white/10 p-8 text-center text-sm text-muted">
             No projects in this theme yet.
           </div>
         )}
@@ -158,14 +159,15 @@ function FilterChip({
     <button
       type="button"
       onClick={onClick}
-      className={`group flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition ${
+      aria-pressed={active}
+      className={`group flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm transition ${
         active
           ? `${TONE_BG[tone]} border`
           : "border border-transparent text-white/60 hover:bg-white/5 hover:text-white"
       }`}
     >
       <span className="truncate">{label}</span>
-      <span className="shrink-0 text-[10px] tabular-nums text-white/40">
+      <span className="shrink-0 text-[10px] tabular-nums text-muted">
         {count}
       </span>
     </button>
