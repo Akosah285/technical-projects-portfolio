@@ -176,7 +176,7 @@ export function QuicksortPlayer({ compact = false }: { compact?: boolean }) {
           type="button"
           onClick={() => dispatch({ type: state.isPlaying ? "pause" : "play" })}
           disabled={state.index >= state.stepCount && !state.isPlaying}
-          className="pressable inline-flex min-w-22 items-center justify-center gap-2 rounded-md bg-foreground px-3 py-1 text-sm font-medium text-background hover:opacity-90 disabled:opacity-40"
+          className="pressable inline-flex min-w-24 items-center justify-center gap-2 rounded-md bg-foreground px-3 py-1 text-sm font-medium text-background hover:opacity-90 disabled:opacity-40"
         >
           <PlayPauseIcon playing={state.isPlaying} />
           {state.isPlaying ? "Pause" : "Play"}

@@ -52,12 +52,14 @@ body {
   outline-offset: 3px;
 }
 
-.demo-controls :is(button, select, input[type="range"]) {
-  min-height: 2.75rem;
-}
+@layer components {
+  .demo-controls :is(button, select, input[type="range"]) {
+    min-height: 2.75rem;
+  }
 
-.demo-controls button {
-  min-width: 2.75rem;
+  .demo-controls button {
+    min-width: 2.75rem;
+  }
 }
 
 .breadcrumbs a {
